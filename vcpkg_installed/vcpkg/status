@@ -1,0 +1,350 @@
+Package: vcpkg-cmake-config
+Version: 2026-07-21
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 6a11d692b39f23e0dc3b02250dda1b3d543ddfe9ac92c64541e090113a1288ee
+Status: install ok installed
+
+Package: vcpkg-cmake
+Version: 2024-04-23
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 25e49da8681fb52fcb5bddfb5d4798d1601e99f5bdb1029b085b40bf5ec108ed
+Status: install ok installed
+
+Package: vcpkg-boost
+Version: 2025-03-29
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: f5a118a8b83e3d2db9ed62f0a8d674eb4324fde25daa2334f6106a4fa16722eb
+Status: install ok installed
+
+Package: boost-uninstall
+Version: 1.91.0
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7927dbe90342e013fdfe63556d14d9f8c22fb0b54cc2ac77c8330c14b0c7150f
+Description: Internal vcpkg port used to uninstall Boost
+Status: install ok installed
+
+Package: boost-cmake
+Version: 1.91.0
+Depends: boost-uninstall, vcpkg-boost
+Architecture: x64-windows
+Multi-Arch: same
+Abi: b0045fdb37b2fa0f6b7fb36291d2b2959f3a4ae3ce6b1e9d8b339239606f676a
+Description: Boost cmake module
+Status: install ok installed
+
+Package: boost-headers
+Version: 1.91.0
+Depends: boost-cmake
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 6285898aa40037ff13daa2363ab30f96a9fe8161801f63eec58ad08051c3783d
+Description: Boost headers module
+Status: install ok installed
+
+Package: boost-config
+Version: 1.91.0
+Depends: boost-cmake, boost-headers
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 26eb192b2354bb108951635f12d9cf12e84fd358892ce09e9f1c36dcf6dbbdc2
+Description: Boost config module
+Status: install ok installed
+
+Package: boost-predef
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-headers
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 745e57ef0259129dad2c2690a178531bccc95f31d9d5b666a324dcbda6dd9994
+Description: Boost predef module
+Status: install ok installed
+
+Package: boost-winapi
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-headers, boost-predef
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 56e7639d0925241dda261a363935c913afa71dde2d8009a5a8c10f8993266848
+Description: Boost winapi module
+Status: install ok installed
+
+Package: boost-assert
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-headers
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 4efb85c923fc076b6588b3bbc322babb4af9ae7285df5027f249d3362ccd89d8
+Description: Boost assert module
+Status: install ok installed
+
+Package: boost-throw-exception
+Version: 1.91.0
+Depends: boost-assert, boost-cmake, boost-config, boost-headers
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 909a772b13ec7a9d5eacf0d1b81b5542ef4fd4041c4c72e93ba020bbcc3f9698
+Description: Boost throw_exception module
+Status: install ok installed
+
+Package: boost-core
+Version: 1.91.0
+Depends: boost-assert, boost-cmake, boost-config, boost-headers, boost-throw-exception
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 927f956736927c9194a9a6a30bb3203767b6a89636b683b2874ced63750a8bf5
+Description: Boost core module
+Status: install ok installed
+
+Package: boost-mp11
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-headers
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 7b134649bfcbd65d2a497f5f39be83b2b45203f0f80d87d71e8727c3f9195e05
+Description: Boost mp11 module
+Status: install ok installed
+
+Package: boost-describe
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-headers, boost-mp11
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 784bc1fdad253c9a05f8dea845d24548c6ee581510e1f1a947f3d0bf54f3a068
+Description: Boost describe module
+Status: install ok installed
+
+Package: boost-container-hash
+Version: 1.91.0
+Depends: boost-cmake, boost-config, boost-describe, boost-headers, boost-mp11
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 3cc5c922589fc37b1dbf22057512498dea352ab49736781b50582d6f552a0fb7
+Description: Boost container_hash module
+Status: install ok installed
+
+Package: boost-stacktrace
+Version: 1.91.0
+Depends: boost-assert, boost-cmake, boost-config, boost-container-hash, boost-core, boost-headers, boost-predef, boost-winapi
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 4dba32f25fa981467085b0de3f2c7716e3501b996d5a24c019925394003b22bc
+Description: Boost stacktrace module
+Default-Features: windbg
+Status: install ok installed
+
+Package: boost-stacktrace
+Feature: windbg
+Architecture: x64-windows
+Multi-Arch: same
+Description: Use boost_stacktrace_windbg
+Status: install ok installed
+
+Package: vcpkg-cmake-get-vars
+Version: 2025-05-29
+Depends: vcpkg-cmake
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 876d400a589cbd3f0d6c2fb1754b4e0321dcc00a8534ad5325a3307eaaa7d422
+Status: install ok installed
+
+Package: vcpkg-tool-meson
+Version: 1.9.0
+Port-Version: 10
+Depends: vcpkg-cmake-get-vars
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 39ff02d340540c798f275b05f594c904b0610e117c457571b62263fac9df4111
+Description: Meson build system
+Status: install ok installed
+
+Package: pkgconf
+Version: 3.0.3
+Depends: vcpkg-tool-meson
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 402e5cd76cf453b7e78e4cb6f01f791ee20e2a80a6fcae2c9b3c34b243dba735
+Description: pkgconf is a program which helps to configure compiler and linker flags for development libraries. It is similar to pkg-config from freedesktop.org.
+Status: install ok installed
+
+Package: vcpkg-pkgconfig-get-modules
+Version: 2024-04-03
+Depends: pkgconf
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 52bcf63dd7e1fe6ca4f807184e9c632bca38bfbb14352ae536ef9153e37a4100
+Status: install ok installed
+
+Package: ffmpeg-bin2c
+Version: 8.1.1
+Depends: vcpkg-cmake
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 1866088a6b205fa518d440e22f11b0537f01efc994c7f363f1da1a981bbac043
+Description: Host tool bin2c for FFmpeg build
+Status: install ok installed
+
+Package: ffmpeg
+Version: 8.1.2
+Port-Version: 3
+Depends: ffmpeg-bin2c, vcpkg-cmake-get-vars, vcpkg-pkgconfig-get-modules
+Architecture: x64-windows
+Multi-Arch: same
+Abi: b4839521154971417ff6e4d4d8abfbf2b8b566e93a0081db38a1875e043dc3fa
+Description: A library to decode, encode, transcode, mux, demux, stream, filter and play pretty much anything that humans and machines have created.
+    FFmpeg is the leading multimedia framework, able to decode, encode, transcode, mux, demux, stream, filter and play pretty much anything that humans and machines have created. It supports the most obscure ancient formats up to the cutting edge. No matter if they were designed by some standards committee, the community or a corporation. It is also highly portable: FFmpeg compiles, runs, and passes our testing infrastructure FATE across Linux, Mac OS X, Microsoft Windows, the BSDs, Solaris, etc. under a wide variety of build environments, machine architectures, and configurations.
+Default-Features: avcodec, avdevice, avfilter, avformat, swresample, swscale
+Status: install ok installed
+
+Package: ffmpeg
+Feature: avcodec
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build the avcodec library
+Status: install ok installed
+
+Package: ffmpeg
+Feature: avfilter
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build the avfilter library
+Status: install ok installed
+
+Package: ffmpeg
+Feature: avformat
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build the avformat library
+Status: install ok installed
+
+Package: ffmpeg
+Feature: swresample
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build the swresample library
+Status: install ok installed
+
+Package: ffmpeg
+Feature: swscale
+Architecture: x64-windows
+Multi-Arch: same
+Description: Build the swscale library
+Status: install ok installed
+
+Package: vcpkg-msbuild
+Version: 2023-08-08
+Depends: vcpkg-cmake-get-vars, vcpkg-pkgconfig-get-modules
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 2a2d31d6dc3c5e65e65da15ff4bc44d130639e1b45f1326231c16beceea98bf0
+Status: install ok installed
+
+Package: libvpx
+Version: 1.16.0
+Port-Version: 2
+Depends: vcpkg-cmake-get-vars, vcpkg-msbuild
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 4e2c80292204456887232af6a6699081801e86497f9e68eed9bcfadc2762dc1c
+Description: The reference software implementation for the video coding formats VP8 and VP9.
+Status: install ok installed
+
+Package: sdl2
+Version: 2.32.10
+Port-Version: 1
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: ba3345642b7fb1e6d2211d32d6ecbed50ba6879341bcae1f49fe3a62dba1fae7
+Description: Simple DirectMedia Layer is a cross-platform development library designed to provide low level access to audio, keyboard, mouse, joystick, and graphics hardware via OpenGL and Direct3D.
+Status: install ok installed
+
+Package: zlib
+Version: 1.3.2
+Port-Version: 1
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: f3ca7e543f1fd23421823b95fdfa618f854b99d9b66274252be14a02e5631168
+Description: A compression library
+Status: install ok installed
+
+Package: libpng
+Version: 1.6.58
+Depends: vcpkg-cmake, vcpkg-cmake-config, zlib
+Architecture: x64-windows
+Multi-Arch: same
+Abi: c0fa9b1e87050247dc437b0b09fdce01328457e0217ebf9d8225f616f4cd6217
+Description: libpng is a library implementing an interface for reading and writing PNG (Portable Network Graphics) format files
+Status: install ok installed
+
+Package: sdl2-image
+Version: 2.8.12
+Depends: libpng, sdl2, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 77b57a2794fa20bc775c91fcbf1be454ab9d716c33d0ddd20b9e754a60064200
+Description: SDL_image is an image file loading library. It loads images as SDL surfaces and textures, and supports the following formats: BMP, GIF, JPEG, LBM, PCX, PNG, PNM, TGA, TIFF, WEBP, XCF, XPM, XV
+Status: install ok installed
+
+Package: wavpack
+Version: 5.9.0
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: e0b6b2ede5911bb3fcd51ca5238bfad7d8dde2fec5aed8ea0e724e59ef47291e
+Description: WavPack encode/decode library, command-line programs, and several plugins
+Status: install ok installed
+
+Package: libogg
+Version: 1.3.6
+Port-Version: 1
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 1a6d65373645b197fd544c02fbd3cff83bb11b3342f730c12334dbaddeb1b57a
+Description: Ogg is a multimedia container format, and the native file and stream format for the Xiph.org multimedia codecs.
+Status: install ok installed
+
+Package: libvorbis
+Version: 1.3.7
+Port-Version: 4
+Depends: libogg, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 8d91d07a13faa8ded9b9a24cf59ff488306d428f11990977c7063da0700fe14f
+Description: Ogg Vorbis is a fully open, non-proprietary, patent-and-royalty-free, general-purpose compressed audio format
+Status: install ok installed
+
+Package: sdl2-mixer
+Version: 2.8.2
+Depends: libvorbis, sdl2, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 53ce4cb343d80de8931e6c599b3a9dbbd6c03d53b8685738c7fbeed3589b532c
+Description: Multi-channel audio mixer library for SDL.
+Default-Features: wavpack
+Status: install ok installed
+
+Package: sdl2-mixer
+Feature: wavpack
+Depends: wavpack
+Architecture: x64-windows
+Multi-Arch: same
+Description: Enable WavPack music.
+Status: install ok installed
+
+Package: sdl2-net
+Version: 2.2.0
+Port-Version: 3
+Depends: sdl2, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 2d9ddc74fa4658f6310fda5c269f7d7ae05e8da853b5efaf303b59fe5b571fa1
+Description: Networking library for SDL
+Status: install ok installed
+

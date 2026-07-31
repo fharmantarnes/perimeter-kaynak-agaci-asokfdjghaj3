@@ -1,0 +1,28 @@
+#!/bin/bash
+set -e
+
+# Setup sources and update
+rm /etc/apt/sources.list
+echo "deb http://archive.debian.org/debian buster main" >> /etc/apt/sources.list
+echo "deb http://archive.debian.org/debian-security buster/updates main" >> /etc/apt/sources.list
+echo "deb http://archive.debian.org/debian buster-updates main" >> /etc/apt/sources.list
+echo "deb http://archive.debian.org/debian buster-backports main" >> /etc/apt/sources.list
+apt-get update
+
+#Backport git version doesn't work properly
+apt-get install -y git
+
+# Install dependencies from backports to have latest
+#ffmpeg / Perimeter deps
+apt-get install -t buster-backports -y \
+  wget \
+  lld \
+  nasm \
+  libstdc++6 \
+  libsdl2-image-dev \
+  libsdl2-net-dev \
+  libsdl2-mixer-dev \
+  zlib1g-dev \
+  libvulkan-dev glslang-tools \
+  build-essential \
+  cmake meson ninja-build
